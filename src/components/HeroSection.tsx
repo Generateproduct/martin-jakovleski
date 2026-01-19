@@ -64,72 +64,7 @@ export function HeroSection() {
   ];
 
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden bg-[#0a0a0a]">
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#e4ff1a]/5 via-transparent to-transparent" />
-        
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#e4ff1a]/10 blur-[120px]"
-          animate={{
-            x: [0, 50, 0],
-            y: [0, 30, 0],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-[#00ff88]/8 blur-[100px]"
-          animate={{
-            x: [0, -40, 0],
-            y: [0, -40, 0],
-            scale: [1, 1.2, 1],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        
-        <svg className="absolute inset-0 w-full h-full opacity-[0.03]">
-          <defs>
-            <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="white" strokeWidth="0.5" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
-
-        {[
-          { left: 5, top: 10 }, { left: 15, top: 25 }, { left: 25, top: 15 }, { left: 35, top: 45 },
-          { left: 45, top: 30 }, { left: 55, top: 60 }, { left: 65, top: 20 }, { left: 75, top: 70 },
-          { left: 85, top: 40 }, { left: 95, top: 55 }, { left: 10, top: 80 }, { left: 30, top: 90 },
-          { left: 50, top: 85 }, { left: 70, top: 75 }, { left: 90, top: 65 }, { left: 20, top: 50 },
-          { left: 40, top: 35 }, { left: 60, top: 95 }, { left: 80, top: 5 }, { left: 12, top: 42 },
-        ].map((pos, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-[#e4ff1a]/30 rounded-full"
-            style={{
-              left: `${pos.left}%`,
-              top: `${pos.top}%`,
-            }}
-            animate={{
-              opacity: [0.2, 1, 0.2],
-              scale: [1, 1.5, 1],
-            }}
-            transition={{
-              duration: 3 + i * 0.2,
-              repeat: Infinity,
-              delay: i * 0.1,
-            }}
-          />
-        ))}
-      </div>
+<section id="home" className="relative min-h-screen overflow-hidden">
 
       <motion.div
         className="absolute w-6 h-6 rounded-full border border-[#e4ff1a]/50 pointer-events-none mix-blend-difference"
