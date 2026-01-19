@@ -122,7 +122,7 @@ export function AboutSection() {
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-wrap gap-3 pt-4">
-              {["React.js", "Next.js", "TypeScript", "Nest.js", "Supabase", "PostgreSQL", "Tailwind CSS", "Resend", "REST API"].map((tech, i) => (
+              {["React.js", "Next.js", "TypeScript", "Nest.js", "Supabase", "PostgreSQL", "Tailwind CSS", "Bootstrap", "Resend", "REST API"].map((tech, i) => (
                 <motion.span
                   key={tech}
                   className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-zinc-300 hover:border-[#e4ff1a]/50 hover:text-[#e4ff1a] transition-all cursor-default"
