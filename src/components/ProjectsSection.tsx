@@ -251,7 +251,7 @@ export function ProjectsSection() {
           <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-white/5 border border-white/10">
             <div className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
             <p className="text-zinc-400 text-sm">
-              Повеќе проекти наскоро
+              More projects coming soon
             </p>
           </div>
         </motion.div>
