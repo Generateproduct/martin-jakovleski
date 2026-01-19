@@ -64,7 +64,7 @@ export function Navigation() {
               transition={{ duration: 0.5 }}
             >
               <span className="text-[#e4ff1a]">M</span>
-              <span className="text-white">oe</span>
+              <span className="text-white">artin</span>
             </motion.a>
 
             <div className="hidden md:flex items-center gap-1">
@@ -97,7 +97,8 @@ export function Navigation() {
               ))}
             </div>
 
-            <motion.button
+            <motion.a
+              href="#contact"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
@@ -107,7 +108,7 @@ export function Navigation() {
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
-            </motion.button>
+            </motion.a>
 
             <button
               onClick={() => setIsOpen(!isOpen)}
