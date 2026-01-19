@@ -1,10 +1,42 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useMemo } from "react";
 
 function AnimatedBackgroundInner() {
+  const stars = useMemo(() => {
+    const starArray = [];
+    for (let i = 0; i < 150; i++) {
+      starArray.push({
+        id: i,
+        left: `${Math.random() * 100}%`,
+        top: `${Math.random() * 100}%`,
+        size: Math.random() * 2 + 1,
+        delay: Math.random() * 3,
+        duration: Math.random() * 2 + 2,
+      });
+    }
+    return starArray;
+  }, []);
+
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#0a0a0a]">
+      {stars.map((star) => (
+        <div
+          key={star.id}
+          className="absolute rounded-full animate-twinkle"
+          style={{
+            left: star.left,
+            top: star.top,
+            width: `${star.size}px`,
+            height: `${star.size}px`,
+            backgroundColor: "rgba(255, 255, 255, 0.8)",
+            boxShadow: "0 0 4px rgba(255, 255, 255, 0.6)",
+            animationDelay: `${star.delay}s`,
+            animationDuration: `${star.duration}s`,
+          }}
+        />
+      ))}
+      
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#e4ff1a]/5 via-transparent to-transparent" />
       
       <div 
