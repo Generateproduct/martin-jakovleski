@@ -131,6 +131,11 @@
   100% { background-position: 0% 50%; }
 }
 
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
@@ -142,4 +147,8 @@
 .animate-gradient {
   background-size: 200% 200%;
   animation: gradient-shift 8s ease infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
 }
