@@ -104,22 +104,28 @@ export function HeroSection() {
           <rect width="100%" height="100%" fill="url(#grid)" />
         </svg>
 
-        {[...Array(20)].map((_, i) => (
+        {[
+          { left: 5, top: 10 }, { left: 15, top: 25 }, { left: 25, top: 15 }, { left: 35, top: 45 },
+          { left: 45, top: 30 }, { left: 55, top: 60 }, { left: 65, top: 20 }, { left: 75, top: 70 },
+          { left: 85, top: 40 }, { left: 95, top: 55 }, { left: 10, top: 80 }, { left: 30, top: 90 },
+          { left: 50, top: 85 }, { left: 70, top: 75 }, { left: 90, top: 65 }, { left: 20, top: 50 },
+          { left: 40, top: 35 }, { left: 60, top: 95 }, { left: 80, top: 5 }, { left: 12, top: 42 },
+        ].map((pos, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-[#e4ff1a]/30 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${pos.left}%`,
+              top: `${pos.top}%`,
             }}
             animate={{
               opacity: [0.2, 1, 0.2],
               scale: [1, 1.5, 1],
             }}
             transition={{
-              duration: 2 + Math.random() * 3,
+              duration: 3 + i * 0.2,
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: i * 0.1,
             }}
           />
         ))}
