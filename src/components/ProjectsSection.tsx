@@ -104,8 +104,8 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
               transition={{ delay: index * 0.2 + 0.3 }}
             >
               <span className="text-xs font-medium text-zinc-500 uppercase tracking-widest">
-                Клиент: {project.client}
-              </span>
+                  Client: {project.client}
+                </span>
             </motion.div>
 
             <motion.h3
