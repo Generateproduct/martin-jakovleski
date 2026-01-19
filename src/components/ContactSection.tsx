@@ -60,25 +60,8 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="relative py-32 bg-[#0a0a0a] overflow-hidden">
-      <div className="absolute inset-0">
+<section id="contact" className="relative py-32 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#e4ff1a]/20 to-transparent" />
-        <motion.div
-          className="absolute right-1/4 top-1/3 w-[500px] h-[500px] rounded-full bg-[#e4ff1a]/3 blur-[180px]"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute left-0 bottom-0 w-[400px] h-[400px] rounded-full bg-[#00ff88]/3 blur-[150px]"
-          animate={{
-            scale: [1, 1.1, 1],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </div>
 
       <div ref={containerRef} className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
