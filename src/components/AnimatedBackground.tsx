@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useMemo } from "react";
+import { memo } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const particles = [
@@ -30,60 +30,6 @@ const stars = [
   { left: 97, top: 85, size: 2 },
 ];
 
-const Particle = memo(function Particle({ pos, index }: { pos: { left: number; top: number }; index: number }) {
-  const duration = 4 + (index % 5) * 0.5;
-  const delay = (index % 10) * 0.3;
-  
-  return (
-    <motion.div
-      className="absolute w-1 h-1 bg-[#e4ff1a]/20 rounded-full will-change-transform"
-      style={{
-        left: `${pos.left}%`,
-        top: `${pos.top}vh`,
-      }}
-      animate={{
-        opacity: [0.1, 0.6, 0.1],
-        scale: [1, 2, 1],
-        y: [0, -20, 0],
-      }}
-      transition={{
-        duration,
-        repeat: Infinity,
-        delay,
-        ease: "easeInOut",
-      }}
-    />
-  );
-});
-
-const Star = memo(function Star({ star, index }: { star: { left: number; top: number; size: number }; index: number }) {
-  return (
-    <motion.div
-      className="absolute rounded-full bg-white will-change-transform"
-      style={{
-        left: `${star.left}%`,
-        top: `${star.top}vh`,
-        width: star.size,
-        height: star.size,
-      }}
-      animate={{
-        opacity: [0.2, 1, 0.2],
-        scale: [1, 1.5, 1],
-        boxShadow: [
-          "0 0 0px rgba(228,255,26,0)",
-          "0 0 20px rgba(228,255,26,0.8)",
-          "0 0 0px rgba(228,255,26,0)",
-        ],
-      }}
-      transition={{
-        duration: 3 + index * 0.5,
-        repeat: Infinity,
-        delay: index * 0.8,
-      }}
-    />
-  );
-});
-
 function AnimatedBackgroundInner() {
   const { scrollYProgress } = useScroll();
   
@@ -95,16 +41,6 @@ function AnimatedBackgroundInner() {
   const blob3Y = useTransform(scrollYProgress, [0, 0.5, 1], [0, 500, 1000]);
   const blob4X = useTransform(scrollYProgress, [0, 0.5, 1], [0, -80, 150]);
   const blob4Y = useTransform(scrollYProgress, [0, 0.5, 1], [0, 200, 400]);
-
-  const particleElements = useMemo(() => 
-    particles.map((pos, i) => <Particle key={i} pos={pos} index={i} />),
-    []
-  );
-
-  const starElements = useMemo(() => 
-    stars.map((star, i) => <Star key={`star-${i}`} star={star} index={i} />),
-    []
-  );
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -191,8 +127,54 @@ function AnimatedBackgroundInner() {
         <rect width="100%" height="100%" fill="url(#global-grid)" />
       </svg>
 
-      {particleElements}
-      {starElements}
+      {particles.map((pos, i) => (
+        <motion.div
+          key={`particle-${i}`}
+          className="absolute w-1 h-1 bg-[#e4ff1a]/20 rounded-full will-change-transform"
+          style={{
+            left: `${pos.left}%`,
+            top: `${pos.top}vh`,
+          }}
+          animate={{
+            opacity: [0.1, 0.6, 0.1],
+            scale: [1, 2, 1],
+            y: [0, -20, 0],
+          }}
+          transition={{
+            duration: 4 + (i % 5) * 0.5,
+            repeat: Infinity,
+            delay: (i % 10) * 0.3,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+
+      {stars.map((star, i) => (
+        <motion.div
+          key={`star-${i}`}
+          className="absolute rounded-full bg-white will-change-transform"
+          style={{
+            left: `${star.left}%`,
+            top: `${star.top}vh`,
+            width: star.size,
+            height: star.size,
+          }}
+          animate={{
+            opacity: [0.2, 1, 0.2],
+            scale: [1, 1.5, 1],
+            boxShadow: [
+              "0 0 0px rgba(228,255,26,0)",
+              "0 0 20px rgba(228,255,26,0.8)",
+              "0 0 0px rgba(228,255,26,0)",
+            ],
+          }}
+          transition={{
+            duration: 3 + i * 0.5,
+            repeat: Infinity,
+            delay: i * 0.8,
+          }}
+        />
+      ))}
     </div>
   );
 }
