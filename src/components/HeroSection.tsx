@@ -1,10 +1,10 @@
 "use client";
 
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export function HeroSection() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -21,10 +21,9 @@ export function HeroSection() {
       const { innerWidth, innerHeight } = window;
       mouseX.set(clientX - innerWidth / 2);
       mouseY.set(clientY - innerHeight / 2);
-      setMousePosition({ x: clientX, y: clientY });
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY]);
 
@@ -64,23 +63,7 @@ export function HeroSection() {
   ];
 
   return (
-<section id="home" className="relative min-h-screen overflow-hidden">
-
-      <motion.div
-        className="absolute w-6 h-6 rounded-full border border-[#e4ff1a]/50 pointer-events-none mix-blend-difference"
-        style={{
-          x: mousePosition.x - 12,
-          y: mousePosition.y - 12,
-        }}
-        animate={{
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          duration: 1,
-          repeat: Infinity,
-        }}
-      />
-
+    <section ref={containerRef} id="home" className="relative min-h-screen overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 min-h-screen flex flex-col justify-center">
         <motion.div
           style={{ rotateX, rotateY, perspective: 1000 }}
