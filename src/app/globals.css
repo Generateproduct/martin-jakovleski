@@ -86,14 +86,9 @@
   * {
     @apply border-border outline-ring/50;
   }
-  html {
-    background: #0a0a0a;
-    scroll-behavior: smooth;
-  }
   body {
-    @apply text-foreground;
+    @apply bg-background text-foreground;
     font-family: 'Syne', sans-serif;
-    background: transparent;
   }
 }
 
