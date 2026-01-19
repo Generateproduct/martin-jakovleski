@@ -1,48 +1,20 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 
 const projects = [
   {
     id: 1,
-    title: "E-Commerce Platform",
-    category: "Web Development",
-    description: "A full-featured e-commerce platform with real-time inventory, payment processing, and an admin dashboard.",
-    image: "https://images.unsplash.com/photo-1661956602116-aa6865609028?w=800&q=80",
-    tags: ["Next.js", "Stripe", "Tailwind"],
-    color: "#e4ff1a",
-    link: "#",
-  },
-  {
-    id: 2,
-    title: "Finance Dashboard",
-    category: "UI/UX Design",
-    description: "Interactive dashboard for financial analytics with real-time data visualization and reporting.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
-    tags: ["React", "D3.js", "TypeScript"],
-    color: "#00ff88",
-    link: "#",
-  },
-  {
-    id: 3,
-    title: "Social Media App",
-    category: "Mobile App",
-    description: "Cross-platform social networking app with real-time messaging, stories, and content sharing.",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
-    tags: ["React Native", "Firebase", "Redux"],
-    color: "#00d4ff",
-    link: "#",
-  },
-  {
-    id: 4,
-    title: "Portfolio Website",
-    category: "Web Development",
-    description: "Creative portfolio website with stunning animations and interactive elements for a designer.",
-    image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?w=800&q=80",
-    tags: ["Next.js", "Framer Motion", "GSAP"],
-    color: "#ff6b6b",
-    link: "#",
+    title: "Artifact Jewelry",
+    category: "E-Commerce",
+    description: "Луксузна онлајн продавница за рачно изработен накит. Елегантен дизајн со минималистички пристап, интегриран систем за нарачки и плаќања.",
+    image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
+    tags: ["Next.js", "Stripe", "Tailwind CSS", "Supabase"],
+    color: "#D4AF37",
+    link: "https://www.artifact-jewelry.com/",
+    year: "2024",
+    client: "Artifact Jewelry",
   },
 ];
 
@@ -51,144 +23,178 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
   const [isHovered, setIsHovered] = useState(false);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const springConfig = { damping: 20, stiffness: 150 };
-  const xSpring = useSpring(x, springConfig);
-  const ySpring = useSpring(y, springConfig);
-
-  const rotateX = useTransform(ySpring, [-100, 100], [10, -10]);
-  const rotateY = useTransform(xSpring, [-100, 100], [-10, 10]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    x.set(e.clientX - centerX);
-    y.set(e.clientY - centerY);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-    setIsHovered(false);
+  const handleViewProject = () => {
+    window.parent.postMessage({ type: "OPEN_EXTERNAL_URL", data: { url: project.link } }, "*");
   };
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 80 }}
+      initial={{ opacity: 0, y: 60 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.15, duration: 0.8, ease: [0.215, 0.61, 0.355, 1] }}
-      className="group relative"
-      style={{ perspective: 1000 }}
+      transition={{ delay: index * 0.2, duration: 0.8, ease: [0.215, 0.61, 0.355, 1] }}
+      className="group"
     >
-      <motion.div
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        onMouseMove={handleMouseMove}
+      <div
+        className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-900/80 to-zinc-950 border border-white/5"
         onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={handleMouseLeave}
-        className="relative rounded-3xl overflow-hidden bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors duration-500"
+        onMouseLeave={() => setIsHovered(false)}
       >
-        <div className="relative aspect-[16/10] overflow-hidden">
-          <motion.div
-            className="absolute inset-0 z-10"
-            style={{
-              background: `linear-gradient(to top, ${project.color}20 0%, transparent 50%)`,
-            }}
-          />
-          <motion.img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover"
-            animate={isHovered ? { scale: 1.1 } : { scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
-          />
-          
-          <motion.div
-            className="absolute inset-0 bg-black/60 flex items-center justify-center"
-            initial={{ opacity: 0 }}
-            animate={isHovered ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <motion.a
-              href={project.link}
-              className="px-8 py-4 bg-white text-black font-bold rounded-full flex items-center gap-2"
-              initial={{ y: 20, opacity: 0 }}
-              animate={isHovered ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
-              transition={{ delay: 0.1, duration: 0.3 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              View Project
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </motion.a>
-          </motion.div>
-
-          <div className="absolute top-4 left-4 z-20">
-            <motion.span
-              className="px-3 py-1 text-xs font-medium rounded-full"
-              style={{
-                backgroundColor: `${project.color}20`,
-                color: project.color,
-                border: `1px solid ${project.color}40`,
-              }}
-              initial={{ x: -20, opacity: 0 }}
+        <div className="grid lg:grid-cols-2 gap-0">
+          {/* Image Side */}
+          <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[500px] overflow-hidden">
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"
+              animate={isHovered ? { opacity: 0.4 } : { opacity: 0.6 }}
+            />
+            <motion.img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover"
+              animate={isHovered ? { scale: 1.08 } : { scale: 1 }}
+              transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] }}
+            />
+            
+            {/* Floating Badge */}
+            <motion.div
+              className="absolute top-6 left-6 z-20"
+              initial={{ x: -30, opacity: 0 }}
               animate={isInView ? { x: 0, opacity: 1 } : {}}
-              transition={{ delay: index * 0.15 + 0.3 }}
+              transition={{ delay: index * 0.2 + 0.3 }}
             >
-              {project.category}
-            </motion.span>
+              <span 
+                className="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full backdrop-blur-md"
+                style={{
+                  backgroundColor: `${project.color}20`,
+                  color: project.color,
+                  border: `1px solid ${project.color}40`,
+                }}
+              >
+                {project.category}
+              </span>
+            </motion.div>
+
+            {/* Year Badge */}
+            <motion.div
+              className="absolute top-6 right-6 z-20"
+              initial={{ x: 30, opacity: 0 }}
+              animate={isInView ? { x: 0, opacity: 1 } : {}}
+              transition={{ delay: index * 0.2 + 0.4 }}
+            >
+              <span className="px-3 py-1.5 text-xs font-mono text-white/60 bg-black/40 backdrop-blur-md rounded-full border border-white/10">
+                {project.year}
+              </span>
+            </motion.div>
+          </div>
+
+          {/* Content Side */}
+          <div className="relative p-8 lg:p-12 flex flex-col justify-center">
+            {/* Decorative Line */}
+            <motion.div
+              className="absolute top-0 left-0 w-px h-full"
+              style={{ backgroundColor: project.color }}
+              initial={{ scaleY: 0 }}
+              animate={isInView ? { scaleY: 1 } : {}}
+              transition={{ delay: index * 0.2 + 0.5, duration: 0.8 }}
+            />
+
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              animate={isInView ? { y: 0, opacity: 1 } : {}}
+              transition={{ delay: index * 0.2 + 0.3 }}
+            >
+              <span className="text-xs font-medium text-zinc-500 uppercase tracking-widest">
+                Клиент: {project.client}
+              </span>
+            </motion.div>
+
+            <motion.h3
+              className="mt-4 text-3xl lg:text-4xl font-bold text-white leading-tight"
+              initial={{ y: 20, opacity: 0 }}
+              animate={isInView ? { y: 0, opacity: 1 } : {}}
+              transition={{ delay: index * 0.2 + 0.4 }}
+            >
+              {project.title}
+            </motion.h3>
+
+            <motion.p
+              className="mt-4 text-zinc-400 leading-relaxed"
+              initial={{ y: 20, opacity: 0 }}
+              animate={isInView ? { y: 0, opacity: 1 } : {}}
+              transition={{ delay: index * 0.2 + 0.5 }}
+            >
+              {project.description}
+            </motion.p>
+
+            <motion.div
+              className="mt-6 flex flex-wrap gap-2"
+              initial={{ y: 20, opacity: 0 }}
+              animate={isInView ? { y: 0, opacity: 1 } : {}}
+              transition={{ delay: index * 0.2 + 0.6 }}
+            >
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1.5 text-xs font-medium bg-white/5 text-zinc-300 rounded-lg border border-white/5 hover:border-white/20 transition-colors"
+                >
+                  {tag}
+                </span>
+              ))}
+            </motion.div>
+
+            <motion.div
+              className="mt-8"
+              initial={{ y: 20, opacity: 0 }}
+              animate={isInView ? { y: 0, opacity: 1 } : {}}
+              transition={{ delay: index * 0.2 + 0.7 }}
+            >
+              <motion.button
+                onClick={handleViewProject}
+                className="group/btn relative inline-flex items-center gap-3 px-8 py-4 overflow-hidden rounded-full font-semibold transition-all duration-300"
+                style={{
+                  backgroundColor: project.color,
+                  color: "#000",
+                }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <span className="relative z-10">View Project</span>
+                <motion.svg 
+                  className="w-5 h-5 relative z-10" 
+                  fill="none" 
+                  viewBox="0 0 24 24" 
+                  stroke="currentColor"
+                  animate={isHovered ? { x: [0, 4, 0] } : {}}
+                  transition={{ duration: 0.6, repeat: isHovered ? Infinity : 0 }}
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </motion.svg>
+                <motion.div
+                  className="absolute inset-0 bg-white/20"
+                  initial={{ x: "-100%" }}
+                  whileHover={{ x: "100%" }}
+                  transition={{ duration: 0.5 }}
+                />
+              </motion.button>
+            </motion.div>
+
+            {/* Decorative Elements */}
+            <div 
+              className="absolute bottom-8 right-8 w-32 h-32 rounded-full blur-3xl opacity-20"
+              style={{ backgroundColor: project.color }}
+            />
           </div>
         </div>
 
-        <div className="p-6">
-          <motion.h3
-            className="text-xl font-bold text-white mb-2 group-hover:text-[#e4ff1a] transition-colors"
-            initial={{ y: 10, opacity: 0 }}
-            animate={isInView ? { y: 0, opacity: 1 } : {}}
-            transition={{ delay: index * 0.15 + 0.2 }}
-          >
-            {project.title}
-          </motion.h3>
-          
-          <motion.p
-            className="text-sm text-zinc-400 mb-4 line-clamp-2"
-            initial={{ y: 10, opacity: 0 }}
-            animate={isInView ? { y: 0, opacity: 1 } : {}}
-            transition={{ delay: index * 0.15 + 0.3 }}
-          >
-            {project.description}
-          </motion.p>
-
-          <motion.div
-            className="flex flex-wrap gap-2"
-            initial={{ y: 10, opacity: 0 }}
-            animate={isInView ? { y: 0, opacity: 1 } : {}}
-            transition={{ delay: index * 0.15 + 0.4 }}
-          >
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 text-xs bg-white/5 text-zinc-400 rounded-full border border-white/5"
-              >
-                {tag}
-              </span>
-            ))}
-          </motion.div>
-        </div>
-
+        {/* Bottom Accent Line */}
         <motion.div
-          className="absolute bottom-0 left-0 h-1 rounded-full"
+          className="absolute bottom-0 left-0 h-1"
           style={{ backgroundColor: project.color }}
           initial={{ width: 0 }}
-          animate={isHovered ? { width: "100%" } : { width: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
+          animate={isHovered ? { width: "100%" } : { width: "30%" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
         />
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -198,38 +204,39 @@ export function ProjectsSection() {
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
   return (
-<section id="projects" className="relative py-32 overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#e4ff1a]/20 to-transparent" />
+    <section id="projects" className="relative py-32 overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent" />
+      
+      {/* Background Decoration */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 -left-32 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl" />
+      </div>
 
-      <div ref={containerRef} className="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <div ref={containerRef} className="relative max-w-6xl mx-auto px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16"
+          className="text-center mb-16"
         >
-          <div>
-            <span className="text-[#e4ff1a] text-sm font-medium uppercase tracking-widest">Featured Work</span>
-            <h2 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-              Selected <span className="text-gradient">Projects</span>
-            </h2>
-          </div>
-          
-          <motion.a
-            href="#"
-            className="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors"
-            whileHover={{ x: 5 }}
+          <motion.span 
+            className="inline-block px-4 py-2 text-sm font-medium uppercase tracking-widest rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/20"
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={isInView ? { scale: 1, opacity: 1 } : {}}
+            transition={{ delay: 0.2 }}
           >
-            <span className="text-sm font-medium">View All Projects</span>
-            <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-[#e4ff1a]/50 group-hover:bg-[#e4ff1a]/10 transition-all">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </div>
-          </motion.a>
+            Featured Work
+          </motion.span>
+          <h2 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-bold text-white">
+            Selected <span className="text-[#D4AF37]">Projects</span>
+          </h2>
+          <p className="mt-4 text-zinc-400 max-w-xl mx-auto">
+            Погледнете ги проектите на кои работев. Секој проект е уникатен со свој карактер и цел.
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="space-y-12">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
@@ -241,26 +248,30 @@ export function ProjectsSection() {
           transition={{ delay: 0.8, duration: 0.8 }}
           className="mt-20 text-center"
         >
-          <p className="text-zinc-400 mb-8">
-            Interested in working together? Let&apos;s create something amazing.
-          </p>
+          <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-white/5 border border-white/10">
+            <div className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+            <p className="text-zinc-400 text-sm">
+              Повеќе проекти наскоро
+            </p>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1, duration: 0.8 }}
+          className="mt-12 text-center"
+        >
           <motion.a
             href="#contact"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[#e4ff1a] text-black font-bold rounded-full"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-[#D4AF37] transition-colors duration-300"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            Start a Project
-            <motion.svg
-              className="w-5 h-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              animate={{ x: [0, 5, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
+            Започни Проект
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </motion.svg>
+            </svg>
           </motion.a>
         </motion.div>
       </div>
