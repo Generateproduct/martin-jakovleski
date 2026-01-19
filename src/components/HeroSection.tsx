@@ -55,7 +55,13 @@ export function HeroSection() {
     }),
   };
 
-  const name = "MOE";
+  const name = "MARTIN";
+
+  const socialLinks = [
+    { name: "GitHub", href: "https://github.com/Generateproduct" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/martin-jakovleski-820a0429b/" },
+    { name: "Instagram", href: "https://www.instagram.com/martinjakovleski01/" },
+  ];
 
   return (
     <section id="home" className="relative min-h-screen overflow-hidden bg-[#0a0a0a]">
@@ -147,7 +153,7 @@ export function HeroSection() {
             className="mb-4"
           >
             <span className="inline-block px-4 py-2 text-sm font-medium text-[#e4ff1a] border border-[#e4ff1a]/30 rounded-full bg-[#e4ff1a]/5">
-              Front-End Developer & UI Designer
+              Full-Stack Developer
             </span>
           </motion.div>
 
@@ -165,7 +171,7 @@ export function HeroSection() {
 
           <div className="overflow-hidden mb-8">
             <motion.h1
-              className="text-7xl sm:text-8xl md:text-9xl lg:text-[12rem] font-extrabold tracking-tighter leading-none"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-extrabold tracking-tighter leading-none"
               style={{ perspective: 1000 }}
             >
               {name.split("").map((letter, i) => (
@@ -193,7 +199,7 @@ export function HeroSection() {
           >
             Crafting immersive digital experiences with 
             <span className="text-[#e4ff1a]"> pixel-perfect precision</span> and 
-            <span className="text-[#00ff88]"> fluid animations</span> that leave lasting impressions.
+            <span className="text-[#00ff88]"> modern technologies</span> that leave lasting impressions.
           </motion.p>
 
           <motion.div
@@ -270,10 +276,12 @@ export function HeroSection() {
           transition={{ delay: 1.2, duration: 0.8 }}
           className="absolute right-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-6"
         >
-          {["GitHub", "LinkedIn", "Dribbble"].map((social, i) => (
+          {socialLinks.map((social, i) => (
             <motion.a
-              key={social}
-              href="#"
+              key={social.name}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-xs uppercase tracking-widest text-zinc-500 hover:text-[#e4ff1a] transition-colors writing-mode-vertical"
               style={{ writingMode: "vertical-rl" }}
               initial={{ opacity: 0, x: 20 }}
@@ -281,7 +289,7 @@ export function HeroSection() {
               transition={{ delay: 1.2 + i * 0.1 }}
               whileHover={{ x: -5 }}
             >
-              {social}
+              {social.name}
             </motion.a>
           ))}
         </motion.div>
