@@ -154,18 +154,8 @@ export function SkillsSection() {
   ];
 
   return (
-    <section id="skills" className="relative py-32 bg-[#0a0a0a] overflow-hidden">
-      <div className="absolute inset-0">
+<section id="skills" className="relative py-32 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#e4ff1a]/20 to-transparent" />
-        <motion.div
-          className="absolute right-0 top-1/4 w-[500px] h-[500px] rounded-full bg-[#e4ff1a]/3 blur-[150px]"
-          animate={{
-            x: [0, -30, 0],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </div>
 
       <div ref={containerRef} className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
