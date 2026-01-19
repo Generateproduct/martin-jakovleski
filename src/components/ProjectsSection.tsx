@@ -232,7 +232,7 @@ export function ProjectsSection() {
             Selected <span className="text-[#D4AF37]">Projects</span>
           </h2>
           <p className="mt-4 text-zinc-400 max-w-xl mx-auto">
-            Погледнете ги проектите на кои работев. Секој проект е уникатен со свој карактер и цел.
+            Explore the projects I&apos;ve crafted. Each one is unique with its own character and purpose.
           </p>
         </motion.div>
 
