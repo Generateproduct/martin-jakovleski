@@ -43,7 +43,7 @@ function AnimatedBackgroundInner() {
   const blob4Y = useTransform(scrollYProgress, [0, 0.5, 1], [0, 200, 400]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#0a0a0a]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#e4ff1a]/3 via-transparent to-transparent" />
 
       <motion.div
