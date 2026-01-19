@@ -5,8 +5,8 @@ import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: "Martin | Full-Stack Developer",
-  description: "Portfolio of Martin - Full-Stack Developer crafting immersive digital experiences",
+  title: "martin-jakovleski",
+  description: "Portfolio of Martin Jakovleski - Full-Stack Developer crafting immersive digital experiences",
 };
 
 export default function RootLayout({
