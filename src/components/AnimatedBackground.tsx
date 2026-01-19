@@ -118,19 +118,10 @@ function AnimatedBackgroundInner() {
         }}
       />
 
-      <svg className="absolute inset-0 w-full h-[500vh] opacity-[0.15]">
-        <defs>
-          <pattern id="global-grid" width="80" height="80" patternUnits="userSpaceOnUse">
-            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="white" strokeWidth="0.5" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#global-grid)" />
-      </svg>
-
       {particles.map((pos, i) => (
         <motion.div
           key={`particle-${i}`}
-          className="absolute w-1 h-1 bg-[#e4ff1a]/20 rounded-full will-change-transform"
+          className="absolute w-1 h-1 bg-[#e4ff1a]/60 rounded-full will-change-transform"
           style={{
             left: `${pos.left}%`,
             top: `${pos.top}vh`,
