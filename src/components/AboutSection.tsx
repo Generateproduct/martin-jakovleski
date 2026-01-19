@@ -51,18 +51,8 @@ export function AboutSection() {
   };
 
   return (
-    <section id="about" className="relative py-32 bg-[#0a0a0a] overflow-hidden">
-      <div className="absolute inset-0">
+<section id="about" className="relative py-32 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#e4ff1a]/20 to-transparent" />
-        <motion.div
-          className="absolute -left-40 top-1/3 w-80 h-80 rounded-full bg-[#00ff88]/5 blur-[100px]"
-          animate={{
-            y: [0, 30, 0],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </div>
 
       <div ref={containerRef} className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
