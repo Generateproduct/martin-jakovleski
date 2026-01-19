@@ -142,41 +142,43 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
               ))}
             </motion.div>
 
-            <motion.div
-              className="mt-8"
-              initial={{ y: 20, opacity: 0 }}
-              animate={isInView ? { y: 0, opacity: 1 } : {}}
-              transition={{ delay: index * 0.2 + 0.7 }}
-            >
-              <motion.button
-                onClick={handleViewProject}
-                className="group/btn relative inline-flex items-center gap-3 px-8 py-4 overflow-hidden rounded-full font-semibold transition-all duration-300"
-                style={{
-                  backgroundColor: project.color,
-                  color: "#000",
-                }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <motion.div
+                className="mt-8"
+                initial={{ y: 20, opacity: 0 }}
+                animate={isInView ? { y: 0, opacity: 1 } : {}}
+                transition={{ delay: index * 0.2 + 0.7 }}
               >
-                <span className="relative z-10">View Project</span>
-                <motion.svg 
-                  className="w-5 h-5 relative z-10" 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  stroke="currentColor"
-                  animate={isHovered ? { x: [0, 4, 0] } : {}}
-                  transition={{ duration: 0.6, repeat: isHovered ? Infinity : 0 }}
+                <motion.a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/btn relative inline-flex items-center gap-3 px-8 py-4 overflow-hidden rounded-full font-semibold transition-all duration-300"
+                  style={{
+                    backgroundColor: project.color,
+                    color: "#000",
+                  }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </motion.svg>
-                <motion.div
-                  className="absolute inset-0 bg-white/20"
-                  initial={{ x: "-100%" }}
-                  whileHover={{ x: "100%" }}
-                  transition={{ duration: 0.5 }}
-                />
-              </motion.button>
-            </motion.div>
+                  <span className="relative z-10">View Project</span>
+                  <motion.svg 
+                    className="w-5 h-5 relative z-10" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                    animate={isHovered ? { x: [0, 4, 0] } : {}}
+                    transition={{ duration: 0.6, repeat: isHovered ? Infinity : 0 }}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </motion.svg>
+                  <motion.div
+                    className="absolute inset-0 bg-white/20"
+                    initial={{ x: "-100%" }}
+                    whileHover={{ x: "100%" }}
+                    transition={{ duration: 0.5 }}
+                  />
+                </motion.a>
+              </motion.div>
 
             {/* Decorative Elements */}
             <div 
