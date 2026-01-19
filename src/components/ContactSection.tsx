@@ -26,8 +26,8 @@ export function ContactSection() {
         </svg>
       ),
       label: "Email",
-      value: "hello@moe.dev",
-      href: "mailto:hello@moe.dev",
+      value: "martin.jakovleski@uklo.edu.mk",
+      href: "mailto:martin.jakovleski@uklo.edu.mk",
     },
     {
       icon: (
@@ -37,7 +37,7 @@ export function ContactSection() {
         </svg>
       ),
       label: "Location",
-      value: "Skopje, Macedonia",
+      value: "Kicevo, Macedonia",
       href: "#",
     },
     {
@@ -47,16 +47,16 @@ export function ContactSection() {
         </svg>
       ),
       label: "Phone",
-      value: "+389 XX XXX XXX",
-      href: "tel:+389XXXXXXXX",
+      value: "+389 76 775 672",
+      href: "tel:+38976775672",
     },
   ];
 
   const socialLinks = [
-    { name: "GitHub", href: "#" },
-    { name: "LinkedIn", href: "#" },
-    { name: "Dribbble", href: "#" },
-    { name: "Twitter", href: "#" },
+    { name: "GitHub", href: "https://github.com/Generateproduct", icon: "G" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/martin-jakovleski-820a0429b/", icon: "in" },
+    { name: "Instagram", href: "https://www.instagram.com/martinjakovleski01/", icon: "Ig" },
+    { name: "Facebook", href: "https://www.facebook.com/M.Jakovleski", icon: "Fb" },
   ];
 
   return (
@@ -137,13 +137,15 @@ export function ContactSection() {
                   <motion.a
                     key={social.name}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-12 h-12 rounded-xl bg-white/[0.02] border border-white/5 flex items-center justify-center text-zinc-400 hover:text-[#e4ff1a] hover:border-[#e4ff1a]/30 transition-all"
                     whileHover={{ y: -5, scale: 1.1 }}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ delay: 0.7 + i * 0.1 }}
                   >
-                    <span className="text-xs font-bold">{social.name.charAt(0)}</span>
+                    <span className="text-xs font-bold">{social.icon}</span>
                   </motion.a>
                 ))}
               </div>
