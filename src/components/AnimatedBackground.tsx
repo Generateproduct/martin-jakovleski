@@ -118,7 +118,7 @@ function AnimatedBackgroundInner() {
         }}
       />
 
-      <svg className="absolute inset-0 w-full h-[500vh] opacity-[0.02]">
+      <svg className="absolute inset-0 w-full h-[500vh] opacity-[0.15]">
         <defs>
           <pattern id="global-grid" width="80" height="80" patternUnits="userSpaceOnUse">
             <path d="M 80 0 L 0 0 0 80" fill="none" stroke="white" strokeWidth="0.5" />
