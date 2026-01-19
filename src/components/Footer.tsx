@@ -5,6 +5,12 @@ import { motion } from "framer-motion";
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
+  const socialLinks = [
+    { name: "GitHub", href: "https://github.com/Generateproduct" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/martin-jakovleski-820a0429b/" },
+    { name: "Instagram", href: "https://www.instagram.com/martinjakovleski01/" },
+  ];
+
   return (
     <footer className="relative py-12 bg-[#0a0a0a] border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -17,7 +23,7 @@ export function Footer() {
           >
             <span className="text-2xl font-bold">
               <span className="text-[#e4ff1a]">M</span>
-              <span className="text-white">oe</span>
+              <span className="text-white">artin</span>
             </span>
           </motion.div>
 
@@ -27,7 +33,7 @@ export function Footer() {
             viewport={{ once: true }}
             className="text-sm text-zinc-500"
           >
-            © {currentYear} Moe. All rights reserved. Crafted with passion.
+            © {currentYear} Martin Jakovleski. All rights reserved.
           </motion.p>
 
           <motion.div
@@ -36,13 +42,15 @@ export function Footer() {
             viewport={{ once: true }}
             className="flex items-center gap-6"
           >
-            {["GitHub", "LinkedIn", "Dribbble"].map((social) => (
+            {socialLinks.map((social) => (
               <a
-                key={social}
-                href="#"
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-xs text-zinc-500 hover:text-[#e4ff1a] transition-colors uppercase tracking-wider"
               >
-                {social}
+                {social.name}
               </a>
             ))}
           </motion.div>
@@ -63,7 +71,7 @@ export function Footer() {
           transition={{ delay: 0.3 }}
           className="mt-6 text-center text-xs text-zinc-600"
         >
-          Built with Next.js, Tailwind CSS & Framer Motion
+          Built with Next.js, Tailwind CSS & TypeScript
         </motion.p>
       </div>
     </footer>
