@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useMemo } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const particles = [
@@ -20,7 +21,70 @@ const particles = [
   { left: 23, top: 410 }, { left: 53, top: 425 }, { left: 83, top: 400 }, { left: 7, top: 450 },
 ];
 
-export function AnimatedBackground() {
+const stars = [
+  { left: 2, top: 15, size: 2 },
+  { left: 98, top: 45, size: 3 },
+  { left: 5, top: 75, size: 2 },
+  { left: 95, top: 25, size: 2 },
+  { left: 3, top: 55, size: 3 },
+  { left: 97, top: 85, size: 2 },
+];
+
+const Particle = memo(function Particle({ pos, index }: { pos: { left: number; top: number }; index: number }) {
+  const duration = 4 + (index % 5) * 0.5;
+  const delay = (index % 10) * 0.3;
+  
+  return (
+    <motion.div
+      className="absolute w-1 h-1 bg-[#e4ff1a]/20 rounded-full will-change-transform"
+      style={{
+        left: `${pos.left}%`,
+        top: `${pos.top}vh`,
+      }}
+      animate={{
+        opacity: [0.1, 0.6, 0.1],
+        scale: [1, 2, 1],
+        y: [0, -20, 0],
+      }}
+      transition={{
+        duration,
+        repeat: Infinity,
+        delay,
+        ease: "easeInOut",
+      }}
+    />
+  );
+});
+
+const Star = memo(function Star({ star, index }: { star: { left: number; top: number; size: number }; index: number }) {
+  return (
+    <motion.div
+      className="absolute rounded-full bg-white will-change-transform"
+      style={{
+        left: `${star.left}%`,
+        top: `${star.top}vh`,
+        width: star.size,
+        height: star.size,
+      }}
+      animate={{
+        opacity: [0.2, 1, 0.2],
+        scale: [1, 1.5, 1],
+        boxShadow: [
+          "0 0 0px rgba(228,255,26,0)",
+          "0 0 20px rgba(228,255,26,0.8)",
+          "0 0 0px rgba(228,255,26,0)",
+        ],
+      }}
+      transition={{
+        duration: 3 + index * 0.5,
+        repeat: Infinity,
+        delay: index * 0.8,
+      }}
+    />
+  );
+});
+
+function AnimatedBackgroundInner() {
   const { scrollYProgress } = useScroll();
   
   const blob1X = useTransform(scrollYProgress, [0, 0.5, 1], [0, 200, -100]);
@@ -32,12 +96,22 @@ export function AnimatedBackground() {
   const blob4X = useTransform(scrollYProgress, [0, 0.5, 1], [0, -80, 150]);
   const blob4Y = useTransform(scrollYProgress, [0, 0.5, 1], [0, 200, 400]);
 
+  const particleElements = useMemo(() => 
+    particles.map((pos, i) => <Particle key={i} pos={pos} index={i} />),
+    []
+  );
+
+  const starElements = useMemo(() => 
+    stars.map((star, i) => <Star key={`star-${i}`} star={star} index={i} />),
+    []
+  );
+
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#e4ff1a]/3 via-transparent to-transparent" />
 
       <motion.div
-        className="absolute w-[600px] h-[600px] rounded-full bg-[#e4ff1a]/8 blur-[180px]"
+        className="absolute w-[600px] h-[600px] rounded-full bg-[#e4ff1a]/8 blur-[180px] will-change-transform"
         style={{
           top: "5%",
           left: "10%",
@@ -55,7 +129,7 @@ export function AnimatedBackground() {
       />
 
       <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full bg-[#00ff88]/6 blur-[160px]"
+        className="absolute w-[500px] h-[500px] rounded-full bg-[#00ff88]/6 blur-[160px] will-change-transform"
         style={{
           top: "20%",
           right: "5%",
@@ -73,7 +147,7 @@ export function AnimatedBackground() {
       />
 
       <motion.div
-        className="absolute w-[450px] h-[450px] rounded-full bg-[#ff6b6b]/5 blur-[140px]"
+        className="absolute w-[450px] h-[450px] rounded-full bg-[#ff6b6b]/5 blur-[140px] will-change-transform"
         style={{
           top: "50%",
           left: "30%",
@@ -91,7 +165,7 @@ export function AnimatedBackground() {
       />
 
       <motion.div
-        className="absolute w-[550px] h-[550px] rounded-full bg-[#a855f7]/5 blur-[150px]"
+        className="absolute w-[550px] h-[550px] rounded-full bg-[#a855f7]/5 blur-[150px] will-change-transform"
         style={{
           top: "70%",
           right: "20%",
@@ -117,61 +191,10 @@ export function AnimatedBackground() {
         <rect width="100%" height="100%" fill="url(#global-grid)" />
       </svg>
 
-      {particles.map((pos, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 bg-[#e4ff1a]/20 rounded-full"
-          style={{
-            left: `${pos.left}%`,
-            top: `${pos.top}vh`,
-          }}
-          animate={{
-            opacity: [0.1, 0.6, 0.1],
-            scale: [1, 2, 1],
-            y: [0, -20, 0],
-          }}
-          transition={{
-            duration: 4 + (i % 5) * 0.5,
-            repeat: Infinity,
-            delay: (i % 10) * 0.3,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-
-      {[
-        { left: 2, top: 15, size: 2 },
-        { left: 98, top: 45, size: 3 },
-        { left: 5, top: 75, size: 2 },
-        { left: 95, top: 25, size: 2 },
-        { left: 3, top: 55, size: 3 },
-        { left: 97, top: 85, size: 2 },
-      ].map((star, i) => (
-        <motion.div
-          key={`star-${i}`}
-          className="absolute rounded-full bg-white"
-          style={{
-            left: `${star.left}%`,
-            top: `${star.top}vh`,
-            width: star.size,
-            height: star.size,
-          }}
-          animate={{
-            opacity: [0.2, 1, 0.2],
-            scale: [1, 1.5, 1],
-            boxShadow: [
-              "0 0 0px rgba(228,255,26,0)",
-              "0 0 20px rgba(228,255,26,0.8)",
-              "0 0 0px rgba(228,255,26,0)",
-            ],
-          }}
-          transition={{
-            duration: 3 + i * 0.5,
-            repeat: Infinity,
-            delay: i * 0.8,
-          }}
-        />
-      ))}
+      {particleElements}
+      {starElements}
     </div>
   );
 }
+
+export const AnimatedBackground = memo(AnimatedBackgroundInner);
