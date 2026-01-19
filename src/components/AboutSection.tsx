@@ -8,9 +8,9 @@ export function AboutSection() {
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
   const stats = [
-    { value: "5+", label: "Years Experience" },
-    { value: "50+", label: "Projects Completed" },
-    { value: "30+", label: "Happy Clients" },
+    { value: "3+", label: "Years Experience" },
+    { value: "20+", label: "Projects Completed" },
+    { value: "15+", label: "Happy Clients" },
     { value: "100%", label: "Dedication" },
   ];
 
@@ -75,8 +75,8 @@ export function AboutSection() {
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-[#e4ff1a]/20 via-[#00ff88]/10 to-transparent z-10" />
               <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80"
-                alt="Profile"
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/43ad413a-6cc5-4f29-bbfb-d13ff1be3065/11bc6521-f302-434a-a933-6dc589ae9745-1768833680557.png?width=800&height=1000&resize=cover"
+                alt="Martin Jakovleski"
                 className="w-full h-full object-cover"
               />
               
@@ -87,7 +87,7 @@ export function AboutSection() {
                 }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               >
-                <span className="text-4xl font-bold text-black">5+</span>
+                <span className="text-4xl font-bold text-black">3+</span>
               </motion.div>
               
               <motion.div
@@ -120,9 +120,9 @@ export function AboutSection() {
             </motion.div>
 
             <motion.p variants={itemVariants} className="text-lg text-zinc-400 leading-relaxed">
-              I&apos;m a front-end developer and UI designer based in Macedonia, specializing in 
-              crafting beautiful, responsive, and highly interactive web experiences. With over 
-              5 years of experience, I transform ideas into pixel-perfect realities.
+              I&apos;m Martin Jakovleski, a full-stack developer based in Kicevo, Macedonia, specializing in 
+              crafting beautiful, responsive, and highly interactive web experiences. With expertise in 
+              both frontend and backend technologies, I transform ideas into pixel-perfect realities.
             </motion.p>
 
             <motion.p variants={itemVariants} className="text-lg text-zinc-400 leading-relaxed">
@@ -132,7 +132,7 @@ export function AboutSection() {
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-wrap gap-3 pt-4">
-              {["React", "Next.js", "TypeScript", "Framer Motion", "Tailwind CSS"].map((tech, i) => (
+              {["React.js", "Next.js", "TypeScript", "Nest.js", "Supabase", "PostgreSQL"].map((tech, i) => (
                 <motion.span
                   key={tech}
                   className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-zinc-300 hover:border-[#e4ff1a]/50 hover:text-[#e4ff1a] transition-all cursor-default"
