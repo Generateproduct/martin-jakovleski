@@ -198,18 +198,8 @@ export function ProjectsSection() {
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="projects" className="relative py-32 bg-[#0a0a0a] overflow-hidden">
-      <div className="absolute inset-0">
+<section id="projects" className="relative py-32 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#e4ff1a]/20 to-transparent" />
-        <motion.div
-          className="absolute left-1/4 bottom-0 w-[600px] h-[600px] rounded-full bg-[#00ff88]/3 blur-[180px]"
-          animate={{
-            y: [0, -50, 0],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </div>
 
       <div ref={containerRef} className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
