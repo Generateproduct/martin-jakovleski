@@ -9,7 +9,7 @@ import { AnimatedBackground } from "@/components/AnimatedBackground";
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative">
+    <main className="min-h-screen bg-[#0a0a0a] relative">
       <AnimatedBackground />
       <Navigation />
       <HeroSection />
