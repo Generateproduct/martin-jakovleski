@@ -10,7 +10,7 @@ const projects = [
     category: "E-Commerce",
     description: "Luxury online jewelry store with elegant minimalist design. Features Cargo shipping integration, contact form for custom orders, full admin panel with real-time client-side interaction, and Supabase backend for complete inventory and order management.",
     image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Cargo Shipping", "Admin Panel", "Real-time Sync"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Resend", "REST API", "Cargo Shipping", "Admin Panel", "Real-time Sync"],
     color: "#D4AF37",
     link: "https://www.artifact-jewelry.com/",
     year: "2024",
